@@ -105,7 +105,7 @@ javac -version
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/Jefferson-silva05/estaçaojefli.git
+git clone https://github.com/Jefferson-silva05/estacaojefli.git
 cd estacaojefli
 ```
 
