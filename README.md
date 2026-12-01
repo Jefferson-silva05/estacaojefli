@@ -4,8 +4,6 @@ Jogo de exploração em primeira pessoa desenvolvido em Java 17, com renderizaç
 
 O jogador assume o papel de um engenheiro responsável por restaurar a Estação JEFLI, recuperar os tripulantes e reativar o Núcleo de Energia antes que o oxigênio se esgote.
 
-![Estação JEFLI](docs/screenshots/v6_intro_estrelas.png)
-
 ## Sumário
 
 - [Visão geral](#visão-geral)
@@ -107,8 +105,8 @@ javac -version
 ### 1. Clonar o repositório
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
-cd <PASTA_DO_REPOSITORIO>
+git clone https://github.com/Jefferson-silva05/estaçaojefli.git
+cd estacaojefli
 ```
 
 ### 2. Compilar
