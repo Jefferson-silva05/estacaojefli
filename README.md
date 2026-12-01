@@ -1,6 +1,10 @@
-# Resgate Botânico: Curador do Bio-Domo
+# Estação JEFLI: Blackout Orbital
 
-Aplicação gráfica 3D em primeira pessoa, desenvolvida em **Java**, que utiliza **Raycasting** para converter um mapa bidimensional em uma cena tridimensional navegável em tempo real. O cenário é o **Bio-Domo**, um complexo de estufas automatizadas atingido por uma crise climática, onde o jogador deve restaurar a **Árvore Central**.
+Jogo de exploração em primeira pessoa desenvolvido em Java 17, com renderização 3D por Raycasting/DDA, programação orientada a objetos e mapas configuráveis no formato `.cub`.
+
+O jogador assume o papel de um engenheiro responsável por restaurar a Estação JEFLI, recuperar os tripulantes e reativar o Núcleo de Energia antes que o oxigênio se esgote.
+
+![Estação JEFLI](docs/screenshots/v6_intro_estrelas.png)
 
 ## Sumário
 
@@ -15,58 +19,53 @@ Aplicação gráfica 3D em primeira pessoa, desenvolvida em **Java**, que utiliz
 - [Arquitetura](#arquitetura)
 - [Colisão](#colisão)
 - [Testes](#testes)
-- [Fora do escopo](#fora-do-escopo)
-- [Autores](#autores)
-
----
 
 ## Visão geral
 
-O **Resgate Botânico** permite ao jogador explorar, em primeira pessoa, o interior do Bio-Domo após um evento severo de **El Niño** que derrubou o controle climático: calor opressivo, vidros ressecados e falta de água. A **Árvore Central**, coração do ecossistema, secou por completo. O jogador assume o papel do **Curador** e deve recolher as **11 cápsulas** de nutrientes e de hidratação espalhadas pelos setores e entregá-las à árvore, fazendo o domo florescer novamente.
+A Estação JEFLI sofreu uma falha crítica de energia. Setores foram desligados, o oxigênio está vazando e os sistemas de segurança se tornaram uma ameaça. O jogador deve explorar a estação, religar os painéis, selar brechas no casco, recuperar tripulantes e entregar células de energia ao Núcleo Central.
 
-O ambiente é definido por um arquivo de configuração com extensão `.cub`, que descreve o mapa, as texturas, as cores de chão e teto e a posição das cápsulas, das câmaras de pressurização e da Árvore Central.
-
-Ao ser iniciada, a aplicação:
-
-1. lê o arquivo `.cub` informado (ou o mapa padrão `biodomo.cub`);
-2. valida as configurações e o mapa;
-3. posiciona o jogador de acordo com a orientação indicada no mapa;
-4. renderiza a cena continuamente por meio de Raycasting com o algoritmo DDA, a partir do estado atual do jogo.
-
-O projeto aplica os princípios de **Programação Orientada a Objetos**, com responsabilidades separadas entre leitura e validação do mapa, estado e regras do jogo, cálculos matemáticos, renderização, entrada do usuário e gerenciamento da aplicação.
+A campanha é dividida em três fases: **Módulo de Acoplamento**, **Anel Habitacional** e **Núcleo Central**. Cada fase amplia a área explorável e introduz novos desafios.
 
 ## Funcionalidades
 
-- Leitura e validação de arquivos `.cub` (texturas, cores e mapa).
-- Posicionamento e orientação inicial do jogador (`N`, `S`, `E`, `W`).
-- Renderização de paredes por Raycasting e DDA.
-- Texturas distintas para as quatro orientações de parede.
-- Cores RGB configuráveis para chão e teto.
-- Movimentação (frente, trás, esquerda e direita), corrida e rotação da câmera.
-- Detecção de colisão com paredes.
-- Coleta de cápsulas de nutrientes e de hidratação e entrega à Árvore Central.
-- Câmaras de pressurização com portas deslizantes animadas.
-- Setores com níveis diferentes de estresse térmico (calor, névoa e vinheta).
-- Restauração progressiva do domo: paredes, árvore, chão, teto e iluminação evoluem a cada entrega.
-- Minimapa 2D com névoa de exploração e cone de visão.
-- Tratamento de erros de leitura e validação por meio de exceção dedicada.
+- Navegação em primeira pessoa com movimentação, corrida e rotação da câmera.
+- Renderização 3D por Raycasting/DDA, com texturas orientadas conforme a face da parede atingida.
+- Campanha com três fases independentes e progressão entre setores.
+- Setores com estados de energia: sem energia, reserva e energia plena.
+- Painéis interativos para restaurar a energia dos setores.
+- Brechas no casco que provocam vazamento de oxigênio e podem ser seladas.
+- Terminais que exibem o estado da estação e o próximo objetivo.
+- Coleta e distribuição de células de energia entre tripulantes e Núcleo.
+- Tripulantes reanimáveis, com diálogos, dicas e recuperação de oxigênio.
+- Drones que patrulham setores sem energia e se tornam inofensivos quando o setor é religado.
+- Cilindros de oxigênio para recuperar o suprimento de ar.
+- Eclusas entre setores, com abertura deslizante.
+- Sistema de oxigênio por setor e reinício no módulo inicial quando o ar acaba.
+- Minimapa com exploração, estado de energia dos setores, rota até o próximo objetivo e distância.
+- Interface ocultável, fonte Poppins incorporada e elementos visuais animados.
+- Trilha sonora sintetizada em tempo real e adaptativa ao progresso e ao nível de oxigênio.
+- Leitura e validação dos arquivos `.cub`, com mensagens de erro específicas.
 
 ## Tecnologias
 
 | Tecnologia | Uso |
-| --- | --- |
-| Java 17 ou superior | Linguagem principal |
+|---|---|
+| Java 17 ou superior | Linguagem principal do projeto |
 | Swing / AWT | Janela e recursos gráficos |
 | Raycasting e DDA | Geração da visão 3D e percurso dos raios pela grade |
-| Arquivos `.cub` | Configuração da cena e do mapa |
-| Imagens PNG | Texturas de paredes, porta, árvore e cápsulas |
+| Arquivos `.cub` | Configuração das cenas e dos mapas |
+| Imagens PNG | Texturas de paredes, dispositivos, personagens e itens |
+| Python, Pillow e NumPy | Geração procedural de texturas e mapas |
+| VS Code + Extension Pack for Java | Ambiente de desenvolvimento e execução |
 
 ## Pré-requisitos
 
-- **JDK 17 ou superior**, configurado no `PATH`.
-- **Git**, para clonar o repositório.
+- **JDK 17 ou superior**.
+- **Visual Studio Code**.
+- Extensão **Extension Pack for Java** (`vscjava.vscode-java-pack`) para executar pelas configurações de depuração.
+- **Python 3**, Pillow e NumPy apenas para regenerar os assets.
 
-Para verificar a instalação:
+Para verificar a instalação do Java:
 
 ```bash
 java -version
@@ -78,16 +77,28 @@ javac -version
 ```text
 .
 ├── src/pcub3d/
-│   ├── model/      # Estado e regras do jogo: Camera, GameMap, GameState, Collectible, PressureDoor, CentralTree, SceneConfig, Scene
-│   ├── parser/     # Leitura e validação do .cub: SceneParser, SceneParseException
-│   ├── render/     # Raycasting, texturas, HUD e construção da imagem
-│   └── app/        # Entrada do usuário, coordenação da execução e inicialização
-├── tests/          # Testes de mapas, configurações e funcionalidades
-├── assets/
-│   └── textures/   # Texturas de paredes, porta, árvore e cápsulas
+│   ├── app/       # Main, Engine3D, InputHandler e Campaign
+│   ├── model/     # Câmera, mapa, estado, dispositivos, personagens e itens
+│   ├── parser/    # SceneParser e SceneParseException
+│   ├── render/    # Raycasting, texturas, HUD e minimapa
+│   └── audio/     # MusicEngine
+├── tests/pcub3d/tests/
+│   └──            # AllTests e suporte aos testes
+├── tools/
+│   ├── generate_textures.py
+│   └── build_maps.py
 ├── maps/
-│   ├── valid/      # Mapas .cub válidos (biodomo.cub e treino.cub)
-│   └── invalid/    # Mapas .cub inválidos, usados na validação
+│   ├── valid/     # Mapas válidos das fases
+│   └── invalid/   # Mapas inválidos usados na validação
+├── assets/
+│   ├── textures/  # Texturas do jogo
+│   └── fonts/     # Fonte Poppins incorporada
+├── docs/
+│   └── screenshots/
+├── run.sh
+├── run.bat
+├── test.sh
+├── test.bat
 └── README.md
 ```
 
@@ -96,205 +107,283 @@ javac -version
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/Jefferson-silva05/resgate_botanico.git
-cd resgate_botanico
+git clone <URL_DO_REPOSITORIO>
+cd <PASTA_DO_REPOSITORIO>
 ```
 
 ### 2. Compilar
 
-**Linux / macOS**
-
-```bash
-mkdir -p out
-javac -encoding UTF-8 -d out $(find src -name "*.java")
-```
-
-**Windows (PowerShell)**
-
-```powershell
-New-Item -ItemType Directory -Force out | Out-Null
-javac -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
-```
+A compilação é realizada pela configuração de execução do VS Code ou pelos scripts do projeto.
 
 ### 3. Executar
 
-Execute a partir da **raiz do projeto**, para que os caminhos relativos de texturas e mapas sejam resolvidos corretamente.
+**Linux / macOS**
 
 ```bash
-java -Dfile.encoding=UTF-8 -cp out pcub3d.app.Main maps/valid/biodomo.cub
+./run.sh
 ```
 
-Sem argumento, o programa carrega o mapa padrão `maps/valid/biodomo.cub`. O mapa `maps/valid/treino.cub`, reduzido, é indicado para testes rápidos.
+**Windows**
+
+```bat
+run.bat
+```
+
+Para executar um mapa específico, informe seu caminho como argumento:
+
+```bash
+./run.sh maps/valid/anel.cub
+```
 
 ### Execução pela IDE
 
-1. Abra a pasta do projeto no **IntelliJ IDEA** ou no **VS Code** (com o *Extension Pack for Java*).
-2. Defina `src` como diretório de código-fonte e o JDK 17 (ou superior) como SDK do projeto.
-3. Execute a classe `pcub3d.app.Main`, informando o caminho do arquivo `.cub` como argumento do programa.
+1. Abra a pasta raiz do projeto no VS Code.
+2. Aguarde o carregamento do Java.
+3. Abra a área de execução e depuração (`Ctrl+Shift+D`).
+4. Pressione **F5** e selecione a configuração **"▶ Estação JEFLI (campanha: 3 fases)"**.
+
+As configurações disponíveis incluem a campanha completa, fases individuais, demonstração de mapa inválido e execução dos testes.
 
 ## Controles
 
 | Tecla | Ação |
-| --- | --- |
-| `W` / `↑` | Mover para frente |
-| `S` / `↓` | Mover para trás |
-| `A` | Mover para a esquerda |
-| `D` | Mover para a direita |
-| `←` | Girar a câmera para a esquerda |
-| `→` | Girar a câmera para a direita |
+|---|---|
+| `W` / `A` / `S` / `D` | Andar e deslocar de lado |
+| `↑` / `↓` | Movimentar para frente e para trás |
 | `SHIFT` | Correr |
-| `E` | Abrir câmara de pressurização / transferir cápsulas para a árvore |
-| `M` | Ligar ou desligar o minimapa |
-| `F3` | Exibir FPS |
-| `ENTER` | Começar / jogar novamente (tela final) |
+| `←` / `→` | Girar a câmera |
+| `E` | Usar o elemento à frente: painel, brecha, terminal, eclusa ou Núcleo |
+| `M` | Alternar o minimapa: compacto, grande ou oculto |
+| `H` | Ocultar ou mostrar a interface |
+| `N` | Ligar ou desligar a música |
 | `ESC` | Encerrar a aplicação |
 
 ## Formato do mapa (.cub)
 
-O arquivo `.cub` reúne as configurações da cena e o mapa. O mapa deve ser o **último** bloco do arquivo, e linhas iniciadas por `#` são comentários. Exemplo:
+O arquivo `.cub` reúne as configurações visuais e a estrutura do mapa. As configurações indicam as texturas das paredes, suas variantes de energia, dispositivos, personagens e itens.
+
+Exemplo esquemático:
 
 ```text
 NO assets/textures/wall_north.png
 SO assets/textures/wall_south.png
 WE assets/textures/wall_west.png
 EA assets/textures/wall_east.png
-DOOR assets/textures/door_pressure.png
-TREE_0 assets/textures/tree_0.png
-TREE_1 assets/textures/tree_1.png
-TREE_2 assets/textures/tree_2.png
-TREE_3 assets/textures/tree_3.png
-CAP_N assets/textures/capsule_nutrient.png
-CAP_H assets/textures/capsule_hydration.png
-F 74,48,34
-C 132,94,58
+NO_MID ... EA_LIVE ...
+DOOR / PANEL_OFF / PANEL_ON / BREACH_LEAK / BREACH_SEALED / SCREEN
+CORE_0..3 / CELL_E / CELL_O
+CREW_0..3 / CREW_B_0..3 / CREW_C_0..3
+DRONE_0..3
+F 26,30,40
+C 32,36,48
+F_LIVE ...
+C_LIVE ...
 
-1111111111
-10000000011111111
-1000000P010000001
-100000000100000P1
-1000T0000G0000001
-10000000010000001
-10000000010010001
-10N000000100000A1
-10000000011111111
-1111111111
+1111111
+1N0000X
 ```
 
 ### Identificadores de configuração
 
 | Identificador | Significado |
-| --- | --- |
-| `NO` | Textura da parede voltada ao Norte |
-| `SO` | Textura da parede voltada ao Sul |
-| `WE` | Textura da parede voltada ao Oeste |
-| `EA` | Textura da parede voltada ao Leste |
-| `NO_MID` `SO_MID` `WE_MID` `EA_MID` | Texturas de parede no estado de recuperação (opcional: as 4 ou nenhuma) |
-| `NO_LIVE` `SO_LIVE` `WE_LIVE` `EA_LIVE` | Texturas de parede no estado restaurado (opcional: as 4 ou nenhuma) |
-| `DOOR` | Textura da câmara de pressurização (obrigatória se o mapa tiver `G`) |
-| `TREE_0` a `TREE_3` | Textura da Árvore Central em cada estágio |
-| `CAP_N` / `CAP_H` | Textura das cápsulas de nutrientes / hidratação |
-| `F` | Cor do chão (RGB) |
-| `C` | Cor do teto (RGB) |
-| `F_LIVE` / `C_LIVE` | Cor do chão / teto no estado restaurado (RGB, opcionais) |
+|---|---|
+| `NO` | Textura da parede Norte |
+| `SO` | Textura da parede Sul |
+| `WE` | Textura da parede Oeste |
+| `EA` | Textura da parede Leste |
+| `NO_MID` a `EA_MID` | Variantes das paredes no estado de reserva |
+| `NO_LIVE` a `EA_LIVE` | Variantes das paredes no estado de energia plena |
+| `DOOR` | Textura da eclusa |
+| `PANEL_OFF` / `PANEL_ON` | Texturas do painel desligado / ligado |
+| `BREACH_LEAK` / `BREACH_SEALED` | Texturas da brecha aberta / selada |
+| `SCREEN` | Textura do terminal |
+| `CORE_0` a `CORE_3` | Estágios visuais do Núcleo |
+| `CELL_E` / `CELL_O` | Célula de energia / cilindro de oxigênio |
+| `CREW_0..3` | Quadros de animação do traje padrão |
+| `CREW_B_0..3` / `CREW_C_0..3` | Quadros de animação dos outros trajes |
+| `DRONE_0..3` | Quadros de animação dos drones |
+| `F` | Cor RGB do chão |
+| `C` | Cor RGB do teto |
+| `F_LIVE` / `C_LIVE` | Cores do chão / teto quando o setor está energizado |
+
+As variantes `_MID` e `_LIVE` são opcionais, mas devem ser fornecidas em grupos completos quando utilizadas. As variantes `CREW_B` e `CREW_C` também são opcionais; sem elas, utiliza-se o traje padrão. Cada orientação de parede utiliza sua textura correspondente à face atingida pelo raio.
 
 ### Símbolos do mapa
 
 | Símbolo | Significado |
-| --- | --- |
-| `1` | Parede |
+|---|---|
 | `0` | Espaço livre |
-| `N` | Posição inicial do jogador, voltado ao Norte |
-| `S` | Posição inicial do jogador, voltado ao Sul |
-| `E` | Posição inicial do jogador, voltado ao Leste |
-| `W` | Posição inicial do jogador, voltado ao Oeste |
-| `G` | Câmara de pressurização (porta) |
-| `P` | Cápsula de nutrientes |
-| `A` | Cápsula de hidratação |
-| `T` | Árvore Central |
-| ` ` (espaço) | Vazio fora da estufa |
+| `1` | Parede |
+| `N` / `S` / `E` / `W` | Posição e orientação inicial do jogador |
+| `G` | Eclusa entre setores |
+| `P` | Célula de energia |
+| `A` | Cilindro de oxigênio |
+| `R` | Núcleo de Energia |
+| `X` | Painel de energia |
+| `B` | Brecha no casco |
+| `M` | Terminal |
+| `T` | Tripulante |
+| `D` | Drone de manutenção |
+| espaço | Vazio fora da estação |
 
 ### Regras de validação
 
-- Deve existir **exatamente uma** posição inicial do jogador e **exatamente uma** Árvore Central.
-- Deve existir pelo menos uma cápsula.
-- O mapa deve estar **totalmente fechado por paredes**: nenhuma célula livre pode encostar em espaço vazio ou na borda, inclusive nas diagonais.
-- Não são aceitos caracteres fora dos símbolos acima, nem linhas vazias no meio do mapa.
-- A câmara `G` deve estar entre duas paredes opostas, com passagem livre nos outros lados.
-- Cápsulas e árvore devem ser alcançáveis a partir da posição inicial.
-- Os valores RGB devem estar entre 0 e 255.
-- Os caminhos de textura devem apontar para arquivos de imagem existentes e válidos.
-- Chaves não podem ser duplicadas, desconhecidas ou sem valor, e os grupos `_MID` e `_LIVE` devem estar completos.
+O `SceneParser` verifica, entre outras condições:
 
-Qualquer violação interrompe a leitura com uma `SceneParseException`.
+- Arquivo existente e extensão `.cub`.
+- Chaves desconhecidas, duplicadas ou sem valor.
+- Valores RGB numéricos e dentro do intervalo de 0 a 255.
+- Existência e formato válido dos arquivos de textura.
+- Presença das texturas obrigatórias e integridade dos grupos opcionais `_MID` e `_LIVE`.
+- Texturas específicas de dispositivos e personagens quando os respectivos elementos aparecem no mapa.
+- Caractere inválido, ausência ou excesso de jogador e de Núcleo.
+- Existência de células de energia e quantidade suficiente para os tripulantes, mantendo células para o Núcleo.
+- Ausência de linhas vazias no meio do mapa.
+- Fechamento do mapa: células livres não podem encostar em vazio ou na borda.
+- Posicionamento correto das eclusas.
+- Acessibilidade de itens, personagens, Núcleo e paredes interativas a partir da posição inicial.
+
+Os **33 casos corrompidos** estão em `maps/invalid/`, com um caso para cada regra de validação. As falhas são reportadas com mensagens claras por meio de `SceneParseException`.
 
 ## Arquitetura
 
-A aplicação é modular, baseada em Programação Orientada a Objetos e inspirada no padrão **MVC**. Leitura de arquivo, estado do jogo, cálculos de Raycasting, renderização e entrada do usuário ficam em classes distintas.
-
-| Classe | Responsabilidade |
-| --- | --- |
-| `Main` | Inicia a aplicação e cria os componentes necessários |
-| `SceneParser` | Lê e valida o arquivo `.cub` |
-| `SceneParseException` | Representa erros de leitura ou validação |
-| `Scene` | Reúne a configuração e o mapa carregados |
-| `SceneConfig` | Armazena texturas, cores e configurações carregadas do `.cub` |
-| `Camera` | Mantém posição, direção e plano de projeção; controla movimentação e rotação |
-| `GameMap` | Representa a grade e permite consultas sobre paredes, espaços livres e setores |
-| `GameState` | Mantém o estado do jogo: jogador, cápsulas, portas, árvore e nível de restauração |
-| `Collectible` | Classe abstrata das cápsulas, especializada em `NutrientCapsule` e `HydrationCapsule` |
-| `PressureDoor` | Representa a câmara de pressurização e sua animação de abertura |
-| `CentralTree` | Representa a Árvore Central e seu estágio de florescimento |
-| `RaycasterEngine` | Executa os cálculos de Raycasting/DDA e determina a projeção das paredes |
-| `TextureManager` | Carrega e disponibiliza as texturas utilizadas pelo motor |
-| `Texture` | Representa uma textura carregada e dá acesso aos seus dados visuais |
-| `HudRenderer` | Desenha o HUD e o minimapa |
-| `InputHandler` | Interpreta os comandos do teclado |
-| `Engine3D` | Coordena atualização do estado, renderização e execução principal |
+A aplicação utiliza Programação Orientada a Objetos e uma organização inspirada em **MVC**. O modelo mantém os dados e as regras do jogo; o parser lê e valida os arquivos; a renderização constrói a imagem; e a camada de aplicação coordena entrada, atualização e execução.
 
 ### Organização por camadas
 
-| Camada | Componentes |
-| --- | --- |
-| **Model** | `Camera`, `GameMap`, `GameState`, `Collectible`, `PressureDoor`, `CentralTree`, `SceneConfig`, `Scene` |
-| **Parser** | `SceneParser`, `SceneParseException` |
-| **View / Render** | `RaycasterEngine`, `TextureManager`, `Texture`, `HudRenderer` |
-| **Controller / Aplicação** | `InputHandler`, `Engine3D`, `Main` |
+| Camada / pacote | Componentes e responsabilidades |
+|---|---|
+| `app` | `Main`, `Engine3D`, `InputHandler` e `Campaign`; inicialização, entrada e laço principal |
+| `model` | `Camera`, `GameMap`, `GameState`, dispositivos, personagens, itens e estruturas da cena |
+| `parser` | `SceneParser` e `SceneParseException`; leitura e validação do `.cub` |
+| `render` | `RaycasterEngine`, `TextureManager`, `Texture`, `HudRenderer` e `HudContext` |
+| `audio` | `MusicEngine`; geração e controle da trilha sonora |
+
+Principais classes do projeto:
+
+| Classe | Responsabilidade |
+|---|---|
+| `Main` | Inicia a aplicação |
+| `Engine3D` | Coordena janela, atualização, renderização e execução principal |
+| `InputHandler` | Interpreta os comandos do teclado |
+| `Campaign` | Coordena a campanha de três fases |
+| `SceneParser` | Lê e valida o arquivo `.cub` |
+| `SceneParseException` | Representa erros de leitura e validação |
+| `Scene` / `SceneConfig` | Reúnem mapa e configurações carregadas |
+| `Camera` | Encapsula posição, direção e plano de visão |
+| `GameMap` | Representa a grade, os setores e as rotas |
+| `GameState` | Mantém o estado e as regras do jogo |
+| `WallDevice` | Classe abstrata dos dispositivos de parede |
+| `PowerPanel` | Representa o painel que religa a energia |
+| `HullBreach` | Representa a brecha que provoca vazamento de oxigênio |
+| `InfoScreen` | Representa o terminal de informações |
+| `Actor` | Classe abstrata dos personagens móveis |
+| `CrewMember` | Representa os tripulantes |
+| `PatrolDrone` | Representa os drones de manutenção |
+| `Airlock` | Controla a eclusa |
+| `StationCore` | Controla a entrega de células e a restauração do Núcleo |
+| `Collectible` | Classe abstrata dos itens coletáveis |
+| `EnergyCell` | Representa uma célula de energia |
+| `OxygenCanister` | Representa um cilindro de oxigênio |
+| `RaycasterEngine` | Executa os cálculos de Raycasting/DDA |
+| `TextureManager` | Carrega, mantém e libera as texturas |
+| `HudRenderer` | Desenha a interface e o minimapa |
+| `MusicEngine` | Sintetiza e adapta a música ao estado do jogo |
+
+O diagrama UML resume as principais relações entre os componentes:
+
+```mermaid
+classDiagram
+    class Engine3D { +start() +shutdown() }
+    class InputHandler { +command() PlayerCommand }
+    class SceneParser { +parse(Path) Scene }
+    class Scene
+    class GameState {
+        +update(dt, cmd)
+        +interact()
+        +oxygen() double
+        +guide() GuideTarget
+    }
+    class Camera { -x -y -dirX -dirY -planeX -planeY +rotate() +move() +place() }
+    class GameMap { +cell(x,y) CellType +sectorAt(x,y) int }
+    class WallDevice { <<abstract>> +hint() +activate() +textureState() +kind() }
+    class PowerPanel
+    class HullBreach
+    class InfoScreen
+    class Airlock { +open() +isBlocking() }
+    class StationCore { +deliver(n) +isRestored() }
+    class Actor { <<abstract>> +x() +y() +kind() #update() }
+    class CrewMember { +hint() +isRescued() }
+    class PatrolDrone { +isHostile() +homeSector() }
+    class Collectible { <<abstract>> +kind() +collect() }
+    class EnergyCell
+    class OxygenCanister
+    class RaycasterEngine { +render(state, textures, pixels) }
+    class TextureManager { +wall(o, stage) +device(kind, state) +close() }
+    class HudRenderer { +draw() }
+    class MusicEngine { +setMood() +setTension() +render() }
+
+    Engine3D --> SceneParser
+    Engine3D --> InputHandler
+    Engine3D --> GameState
+    Engine3D --> RaycasterEngine
+    Engine3D --> HudRenderer
+    Engine3D --> MusicEngine
+    SceneParser --> Scene
+    GameState o-- Camera
+    GameState o-- GameMap
+    GameState o-- StationCore
+    GameState o-- "*" WallDevice
+    GameState o-- "*" Airlock
+    GameState o-- "*" Actor
+    Actor <|-- CrewMember
+    Actor <|-- PatrolDrone
+    GameState o-- "*" Collectible
+    WallDevice <|-- PowerPanel
+    WallDevice <|-- HullBreach
+    WallDevice <|-- InfoScreen
+    Collectible <|-- EnergyCell
+    Collectible <|-- OxygenCanister
+    RaycasterEngine --> TextureManager
+```
+
+Conceitos de POO aplicados:
+
+- **Encapsulamento:** `Camera` mantém seu estado interno, alterado por métodos públicos; `GameState` concentra as regras do jogo.
+- **Herança e polimorfismo:** `WallDevice` (`PowerPanel`, `HullBreach`, `InfoScreen`), `Actor` (`CrewMember`, `PatrolDrone`) e `Collectible` (`EnergyCell`, `OxygenCanister`) permitem tratar objetos especializados por suas classes-base.
+- **Tratamento de exceções:** `SceneParseException` informa arquivo, linha e motivo do erro; a aplicação apresenta a falha e encerra com segurança.
+- **Gerenciamento de recursos:** `TextureManager` e `MusicEngine` implementam `AutoCloseable`, permitindo liberação determinística e idempotente.
+- **MVC:** separação entre modelo (`model`), visão (`render` e `audio`) e controle/aplicação (`app`).
 
 ## Colisão
 
-Antes de alterar a posição do jogador, a aplicação verifica se a posição de destino é uma área livre. Se for uma parede ou uma porta fechada, o deslocamento é bloqueado, impedindo que o jogador a atravesse. A colisão considera um círculo ao redor do jogador e permite deslizar ao longo das paredes.
+O jogador não pode atravessar paredes ou elementos sólidos do cenário. A movimentação utiliza colisão com deslizamento ao longo das paredes, permitindo continuar avançando no eixo livre quando o outro eixo encontra um obstáculo.
 
 ## Testes
 
-Os testes cobrem cenários válidos e cenários que devem ser rejeitados:
+A suíte principal está em `tests/pcub3d/tests/AllTests.java`. Ela não utiliza dependências externas e realiza **143 verificações**, cobrindo:
 
-- Carregamento de mapa válido e abertura da cena.
-- Identificação correta da posição inicial.
-- Movimentação nas quatro direções e rotação da câmera.
-- Bloqueio ao tentar atravessar paredes.
-- Texturas das quatro orientações.
-- Valores RGB válidos e inválidos.
-- Textura inexistente ou caminho inválido.
-- Mapa aberto.
-- Caracteres inválidos.
-- Ausência ou duplicidade da posição inicial.
-- Fluxo completo do jogo: abertura de porta, coleta, entrega e vitória.
-- Encerramento por `ESC` e pelo fechamento da janela.
+- Mapas válidos e rejeição de todos os mapas inválidos com mensagens de erro.
+- Câmera, movimentação e colisão.
+- Fluxo de jogo: eclusas, coleta, entrega e vitória condicionada aos painéis religados.
+- Regras da estação: oxigênio por setor, painéis, brechas, cilindros, reinício por falta de ar, terminais e guia.
+- Renderização em modo headless.
+- Tripulantes: solicitação e recebimento de células e divisão das células entre tripulantes e Núcleo.
+- Drones: patrulha, choque, comportamento hostil, reinicialização e confinamento ao setor.
+- As três fases jogáveis de ponta a ponta.
+- Música: estabilidade numérica, mudança de timbre, efeitos e silenciamento.
+- HUD e minimapa.
 
-Os mapas utilizados nos testes ficam em `maps/valid/` e `maps/invalid/`. A suíte principal é a classe `AllTests`, em `tests/`, e pode ser executada em modo headless (sem abrir janela):
+Para executar os testes:
 
 ```bash
-javac -encoding UTF-8 -d out $(find src tests -name "*.java")
-java -Djava.awt.headless=true -Dfile.encoding=UTF-8 -cp out pcub3d.tests.AllTests
+./test.sh
 ```
 
-## Fora do escopo
+No Windows:
 
-O projeto não inclui inimigos, áudio, salvamento de progresso ou outros elementos além dos descritos neste documento.
+```bat
+test.bat
+```
 
-## Autores
-
-- **Jefferson da Silva Dias**
-- **Livia Rodrigues Dantas**
-
-Projeto desenvolvido na **Faculdade Senac**, no curso de Análise e Desenvolvimento de Sistemas.
+Pelo VS Code, selecione **✔ Testes (AllTests)** nas configurações de execução.
