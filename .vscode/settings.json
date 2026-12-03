@@ -1,0 +1,8 @@
+{
+  "java.project.sourcePaths": ["src", "tests"],
+  "java.project.outputPath": "bin",
+  "java.project.referencedLibraries": [],
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "files.encoding": "utf8",
+  "files.exclude": { "bin": true }
+}

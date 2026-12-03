@@ -1,0 +1,82 @@
+# Estação JEFLI: Blackout Orbital
+# Paredes por orientação cardeal e por estágio de energia do setor:
+# sem energia (NO..) / energia de reserva (_MID) / energia plena (_LIVE)
+NO assets/textures/wall_north.png
+SO assets/textures/wall_south.png
+WE assets/textures/wall_west.png
+EA assets/textures/wall_east.png
+NO_MID assets/textures/wall_north_mid.png
+SO_MID assets/textures/wall_south_mid.png
+WE_MID assets/textures/wall_west_mid.png
+EA_MID assets/textures/wall_east_mid.png
+NO_LIVE assets/textures/wall_north_live.png
+SO_LIVE assets/textures/wall_south_live.png
+WE_LIVE assets/textures/wall_west_live.png
+EA_LIVE assets/textures/wall_east_live.png
+# Eclusa e paredes interativas (painel de energia, brecha no casco, terminal)
+DOOR assets/textures/door_airlock.png
+PANEL_OFF assets/textures/panel_off.png
+PANEL_ON assets/textures/panel_on.png
+BREACH_LEAK assets/textures/breach_leak.png
+BREACH_SEALED assets/textures/breach_sealed.png
+SCREEN assets/textures/screen_info.png
+# Personagens: tripulantes Lia (CREW_), JP (CREW_B_) e Joel (CREW_C_), com 2 quadros esperando ajuda + 2 reanimado; drone com 2 hostil + 2 calmo
+CREW_0 assets/textures/crew_0.png
+CREW_1 assets/textures/crew_1.png
+CREW_2 assets/textures/crew_2.png
+CREW_3 assets/textures/crew_3.png
+CREW_B_0 assets/textures/crew_b_0.png
+CREW_B_1 assets/textures/crew_b_1.png
+CREW_B_2 assets/textures/crew_b_2.png
+CREW_B_3 assets/textures/crew_b_3.png
+CREW_C_0 assets/textures/crew_c_0.png
+CREW_C_1 assets/textures/crew_c_1.png
+CREW_C_2 assets/textures/crew_c_2.png
+CREW_C_3 assets/textures/crew_c_3.png
+DRONE_0 assets/textures/drone_0.png
+DRONE_1 assets/textures/drone_1.png
+DRONE_2 assets/textures/drone_2.png
+DRONE_3 assets/textures/drone_3.png
+# Núcleo de Energia (4 estágios), célula de energia e cilindro de oxigênio
+CORE_0 assets/textures/core_0.png
+CORE_1 assets/textures/core_1.png
+CORE_2 assets/textures/core_2.png
+CORE_3 assets/textures/core_3.png
+CELL_E assets/textures/cell_energy.png
+CELL_O assets/textures/canister_oxygen.png
+# Chão e teto: setor sem energia -> setor energizado
+F 30,26,38
+C 36,32,46
+F_LIVE 86,102,124
+C_LIVE 168,184,204
+
+             1111111X1111111
+             100000000000001
+             1000000A0000001
+             100P0000000T001
+             100001000100001
+             100000000000001
+             100000000000001
+             100000000000P01
+             100000000000001
+11111111111111111111G11111111111111111111
+10000001000000100000000000100000010000001
+10P000010000001000000000A0100000010000A01
+10000001000000100X00000100100P0001000000B
+10000001000000100000000000100000010000001
+10000000000000100000000000100000000000001
+X000000000D000G00000R00000G000D000000000X
+1000T0000000001000000000001000000000T0001
+10000001000000100000000000100000010000001
+10000001000000100M00000B00100000010000P01
+1000000100P00010000P00000010000P010000001
+10000001000000100000000000100000010000001
+11111111111111111111G11111111111111111111
+              1000000000001
+              1000000000001
+              1000000000001
+              100000P00000M
+              1000000000001
+              100000N000001
+              1000000000001
+              111111X111111

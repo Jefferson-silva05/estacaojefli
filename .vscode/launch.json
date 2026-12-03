@@ -1,0 +1,49 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "▶ Estação JEFLI (campanha: 3 fases)",
+      "request": "launch",
+      "mainClass": "pcub3d.app.Main",
+      "args": "",
+      "cwd": "${workspaceFolder}",
+      "vmArgs": "-Dfile.encoding=UTF-8"
+    },
+    {
+      "type": "java",
+      "name": "▶ Só a fase 3: Núcleo Central (nucleo.cub)",
+      "request": "launch",
+      "mainClass": "pcub3d.app.Main",
+      "args": "maps/valid/nucleo.cub",
+      "cwd": "${workspaceFolder}",
+      "vmArgs": "-Dfile.encoding=UTF-8"
+    },
+    {
+      "type": "java",
+      "name": "▶ Só a fase 1: Acoplamento (acoplamento.cub)",
+      "request": "launch",
+      "mainClass": "pcub3d.app.Main",
+      "args": "maps/valid/acoplamento.cub",
+      "cwd": "${workspaceFolder}",
+      "vmArgs": "-Dfile.encoding=UTF-8"
+    },
+    {
+      "type": "java",
+      "name": "✖ Mapa inválido (demonstra o erro do parser)",
+      "request": "launch",
+      "mainClass": "pcub3d.app.Main",
+      "args": "maps/invalid/mapa_aberto_vazio.cub",
+      "cwd": "${workspaceFolder}",
+      "vmArgs": "-Dfile.encoding=UTF-8"
+    },
+    {
+      "type": "java",
+      "name": "✔ Testes (AllTests)",
+      "request": "launch",
+      "mainClass": "pcub3d.tests.AllTests",
+      "cwd": "${workspaceFolder}",
+      "vmArgs": "-Djava.awt.headless=true -Dfile.encoding=UTF-8"
+    }
+  ]
+}
